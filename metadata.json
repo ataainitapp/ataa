@@ -1,0 +1,6 @@
+{
+  "name": "مبادرة عطاء | تبرع يصل إلى من يحتاجه",
+  "description": "مبادرة عطاء — منصة وطنية رقمية مقترحة لربط المتبرعين بالأثاث والأجهزة المنزلية بالجمعيات الخيرية المسجلة لتعظيم إعادة الاستخدام وتعزيز الشفافية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

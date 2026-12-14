@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  /* Primary Initiative Palette */
+  --color-pine-950: #112A1F;
+  --color-pine-900: #1B4332;
+  --color-pine-800: #23533E;
+  --color-pine-700: #2D6A4F;
+
+  /* Warm Gold / Mustard Accent */
+  --color-gold-600: #B38222;
+  --color-gold-500: #C8962E;
+  --color-gold-400: #D8AC4D;
+  --color-gold-100: #F7EEDB;
+
+  /* Soft Sage Secondary Surfaces */
+  --color-sage-200: #CFE0D5;
+  --color-sage-100: #E5EFE8;
+  --color-sage-50: #F0F6F2;
+
+  /* Warm Cream / Ivory Canvas */
+  --color-ivory-50: #FAF7F0;
+  --color-ivory-100: #F3EDE0;
+  --color-ivory-200: #E7DEC9;
+
+  /* Ink & Borders */
+  --color-ink-900: #17221C;
+  --color-ink-700: #33433A;
+  --color-ink-600: #4A5B51;
+  --color-ink-500: #64756B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory-50);
+    color: var(--color-ink-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    line-height: 1.75;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+  }
+}

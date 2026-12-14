@@ -1,0 +1,70 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
+import { Footer } from "./components/Footer";
+import { Header, type AppRoute } from "./components/Header";
+import { ContactPage } from "./pages/ContactPage";
+import { DownloadPage } from "./pages/DownloadPage";
+import { HomePage } from "./pages/HomePage";
+
+function resolveRouteFromPath(pathname: string): AppRoute {
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  if (normalized === "/download") return "/download";
+  if (normalized === "/contact") return "/contact";
+  return "/";
+}
+
+export default function App() {
+  const [currentRoute, setCurrentRoute] = useState<AppRoute>(() =>
+    resolveRouteFromPath(window.location.pathname)
+  );
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentRoute(resolveRouteFromPath(window.location.pathname));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const handleNavigate = (route: AppRoute, sectionId?: string) => {
+    const targetUrl = sectionId ? `${route}#${sectionId}` : route;
+    if (window.location.pathname !== route || window.location.hash !== (sectionId ? `#${sectionId}` : "")) {
+      window.history.pushState({}, "", targetUrl);
+    }
+    setCurrentRoute(route);
+
+    if (sectionId) {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const element = document.getElementById(sectionId);
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 60);
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#17221C]">
+        <Header currentRoute={currentRoute} onNavigate={handleNavigate} />
+
+        <main className="flex-1">
+          {currentRoute === "/download" && <DownloadPage onNavigate={handleNavigate} />}
+          {currentRoute === "/contact" && <ContactPage />}
+          {currentRoute === "/" && <HomePage onNavigate={handleNavigate} />}
+        </main>
+
+        <Footer onNavigate={handleNavigate} />
+      </div>
+    </MotionConfig>
+  );
+}
