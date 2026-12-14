@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Check, Copy, Mail } from "lucide-react";
-import { CONTACT_EMAIL } from "../config/siteConfig";
+import { CONTACT_EMAIL, getRouteHref } from "../config/siteConfig";
 import type { AppRoute } from "./Header";
 
 interface FooterProps {
@@ -48,7 +48,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <ul className="space-y-2.5 text-sm text-[#DCE8E0]">
               <li>
                 <a
-                  href="/"
+                  href={getRouteHref("/")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate("/");
@@ -60,7 +60,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/#about"
+                  href={getRouteHref("/", "about")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate("/", "about");
@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/#journey"
+                  href={getRouteHref("/", "journey")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate("/", "journey");
@@ -84,7 +84,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/download"
+                  href={getRouteHref("/download")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate("/download");
@@ -96,7 +96,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href={getRouteHref("/contact")}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate("/contact");

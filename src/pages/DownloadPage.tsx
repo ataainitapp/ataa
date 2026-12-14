@@ -5,6 +5,7 @@ import {
   BETA_APP_META,
   CONTACT_EMAIL,
   INITIATIVE_ASSETS,
+  getRouteHref,
 } from "../config/siteConfig";
 import { BETA_INSTALL_STEPS, PILOT_FEEDBACK_TOPICS } from "../data/initiativeData";
 import { PageTransition, RevealBlock } from "../components/MotionPrimitives";
@@ -136,7 +137,7 @@ export function DownloadPage({ onNavigate }: DownloadPageProps) {
                     <div className="pt-4 border-t border-[#CFE0D5] flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#33433A]">
                       <span>ترغب في تلقي إشعار عند إتاحة النسخة التجريبية أو الانضمام للتجربة؟</span>
                       <a
-                        href="/contact"
+                        href={getRouteHref("/contact")}
                         onClick={(e) => {
                           e.preventDefault();
                           onNavigate("/contact");

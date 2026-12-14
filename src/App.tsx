@@ -7,12 +7,17 @@ import { useEffect, useState } from "react";
 import { MotionConfig } from "motion/react";
 import { Footer } from "./components/Footer";
 import { Header, type AppRoute } from "./components/Header";
+import { APP_BASE_PATH, getRouteHref } from "./config/siteConfig";
 import { ContactPage } from "./pages/ContactPage";
 import { DownloadPage } from "./pages/DownloadPage";
 import { HomePage } from "./pages/HomePage";
 
 function resolveRouteFromPath(pathname: string): AppRoute {
-  const normalized = pathname.replace(/\/+$/, "") || "/";
+  let stripped = pathname;
+  if (APP_BASE_PATH && stripped.startsWith(APP_BASE_PATH)) {
+    stripped = stripped.slice(APP_BASE_PATH.length) || "/";
+  }
+  const normalized = stripped.replace(/\/+$/, "") || "/";
   if (normalized === "/download") return "/download";
   if (normalized === "/contact") return "/contact";
   return "/";
@@ -31,9 +36,24 @@ export default function App() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash) {
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const element = document.getElementById(hash);
+          if (element) {
+            element.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 80);
+      });
+    }
+  }, []);
+
   const handleNavigate = (route: AppRoute, sectionId?: string) => {
-    const targetUrl = sectionId ? `${route}#${sectionId}` : route;
-    if (window.location.pathname !== route || window.location.hash !== (sectionId ? `#${sectionId}` : "")) {
+    const targetUrl = getRouteHref(route, sectionId);
+    const currentFull = `${window.location.pathname}${window.location.hash}`;
+    if (currentFull !== targetUrl) {
       window.history.pushState({}, "", targetUrl);
     }
     setCurrentRoute(route);

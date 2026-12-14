@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
+import { getRouteHref } from "../config/siteConfig";
 
 export type AppRoute = "/" | "/download" | "/contact";
 
@@ -32,7 +33,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 md:gap-5 lg:gap-8">
         {/* Zone 1: Single clean wordmark */}
         <a
-          href="/"
+          href={getRouteHref("/")}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick("/");
@@ -49,7 +50,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           className="hidden md:flex items-center gap-4 lg:gap-7 text-[13px] lg:text-sm font-medium text-[#33433A]"
         >
           <a
-            href="/"
+            href={getRouteHref("/")}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick("/");
@@ -63,7 +64,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             الرئيسية
           </a>
           <a
-            href="/#about"
+            href={getRouteHref("/", "about")}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick("/", "about");
@@ -73,7 +74,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             عن المبادرة
           </a>
           <a
-            href="/#journey"
+            href={getRouteHref("/", "journey")}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick("/", "journey");
@@ -83,7 +84,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             رحلة التبرع
           </a>
           <a
-            href="/download"
+            href={getRouteHref("/download")}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick("/download");
@@ -97,7 +98,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             التطبيق التجريبي
           </a>
           <a
-            href="/contact"
+            href={getRouteHref("/contact")}
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick("/contact");
@@ -148,7 +149,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               aria-label="قائمة الجوال"
             >
               <a
-                href="/"
+                href={getRouteHref("/")}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick("/");
@@ -162,7 +163,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 الرئيسية
               </a>
               <a
-                href="/#about"
+                href={getRouteHref("/", "about")}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick("/", "about");
@@ -172,7 +173,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 عن المبادرة
               </a>
               <a
-                href="/#journey"
+                href={getRouteHref("/", "journey")}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick("/", "journey");
@@ -182,7 +183,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 رحلة التبرع
               </a>
               <a
-                href="/download"
+                href={getRouteHref("/download")}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick("/download");
@@ -196,7 +197,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 التطبيق التجريبي
               </a>
               <a
-                href="/contact"
+                href={getRouteHref("/contact")}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick("/contact");
