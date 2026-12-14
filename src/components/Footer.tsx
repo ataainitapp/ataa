@@ -21,8 +21,8 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#112A1F] text-[#FAF7F0] border-t border-[#1B4332]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <footer className="bg-[#112A1F] text-[#FAF7F0] border-t border-[#1B4332] pb-20 md:pb-0">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#23533E]">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-4">
@@ -84,14 +84,14 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={getRouteHref("/download")}
+                  href={getRouteHref("/app")}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate("/download");
+                    onNavigate("/app");
                   }}
                   className="hover:text-[#FAF7F0] transition-colors"
                 >
-                  تحميل التطبيق التجريبي
+                  تطبيق الويب التفاعلي
                 </a>
               </li>
               <li>

@@ -11,7 +11,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ and duplicates index.html as 404.html
-      // so GitHub Pages SPA routes (/ataa/download, /ataa/contact) resolve cleanly.
+      // so GitHub Pages SPA routes (/ataa/app, /ataa/contact) resolve cleanly.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',

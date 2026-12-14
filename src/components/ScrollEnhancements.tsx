@@ -52,7 +52,7 @@ export function BackToTopButton() {
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2 }}
           aria-label="العودة إلى أعلى الصفحة"
-          className="fixed bottom-5 left-5 z-30 w-11 h-11 rounded-full bg-[#1B4332] text-[#FAF7F0] border border-[#2D6A4F] shadow-md hover:bg-[#23533E] flex items-center justify-center transition-colors cursor-pointer"
+          className="fixed bottom-24 md:bottom-6 left-4 sm:left-5 z-30 w-11 h-11 rounded-full bg-[#1B4332] text-[#FAF7F0] border border-[#2D6A4F] shadow-md hover:bg-[#23533E] flex items-center justify-center transition-colors cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" aria-hidden="true" />
         </motion.button>

@@ -230,27 +230,50 @@ export function JourneyStepperInfographic() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {DONATION_JOURNEY_STEPS.map((item, idx) => {
             const Icon = STEP_ICONS[idx];
+            const isStepEight = idx === DONATION_JOURNEY_STEPS.length - 1;
             return (
-              <button
+              <motion.button
                 key={item.number}
                 type="button"
+                whileTap={{ scale: 0.97 }}
                 onClick={() => {
                   setActiveStep(idx);
                   setShowAllCompact(false);
                 }}
-                className="text-right rounded-xl bg-[#23533E]/70 border border-[#2D6A4F] hover:border-[#C8962E] p-5 space-y-2.5 transition-colors cursor-pointer"
+                className={`text-right rounded-xl border p-5 space-y-2.5 transition-colors cursor-pointer ${
+                  isStepEight
+                    ? "bg-[#C8962E] border-[#D8AC4D] text-[#112A1F] shadow-sm"
+                    : "bg-[#23533E]/70 border-[#2D6A4F] hover:border-[#C8962E] text-[#FAF7F0]"
+                }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-[#D8AC4D] tabular-nums">
+                  <span
+                    className={`text-sm font-bold tabular-nums ${
+                      isStepEight ? "text-[#112A1F]" : "text-[#D8AC4D]"
+                    }`}
+                  >
                     {item.number}
                   </span>
-                  <Icon className="w-4 h-4 text-[#CFE0D5]" aria-hidden="true" />
+                  <Icon
+                    className={`w-4 h-4 ${isStepEight ? "text-[#112A1F]" : "text-[#CFE0D5]"}`}
+                    aria-hidden="true"
+                  />
                 </div>
-                <h3 className="text-base font-bold text-[#FAF7F0]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-[#DCE8E0] leading-relaxed">
+                <h3
+                  className={`text-base font-bold ${
+                    isStepEight ? "text-[#112A1F]" : "text-[#FAF7F0]"
+                  }`}
+                >
+                  {item.title}
+                </h3>
+                <p
+                  className={`text-xs sm:text-sm leading-relaxed ${
+                    isStepEight ? "text-[#17221C] font-medium" : "text-[#DCE8E0]"
+                  }`}
+                >
                   {item.summary}
                 </p>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -279,24 +302,28 @@ export function JourneyStepperInfographic() {
               const Icon = STEP_ICONS[idx];
               const isCurrent = idx === activeStep;
               const isCompleted = idx < activeStep;
+              const isStepEight = idx === DONATION_JOURNEY_STEPS.length - 1;
               return (
-                <button
+                <motion.button
                   key={item.number}
                   type="button"
                   role="tab"
                   aria-selected={isCurrent}
+                  whileTap={{ scale: 0.94 }}
                   onClick={() => setActiveStep(idx)}
                   className={`flex flex-col items-center justify-center gap-1.5 py-3 px-1.5 rounded-xl border min-h-[72px] transition-all duration-150 cursor-pointer ${
                     isCurrent
                       ? "bg-[#C8962E] border-[#C8962E] text-[#112A1F] shadow-xs"
-                      : isCompleted
-                        ? "bg-[#23533E] border-[#2D6A4F] text-[#FAF7F0]"
-                        : "bg-[#1B4332]/60 border-[#2D6A4F]/70 text-[#CFE0D5] hover:bg-[#23533E]"
+                      : isStepEight
+                        ? "bg-[#C8962E]/25 border-[#C8962E] text-[#D8AC4D] hover:bg-[#C8962E]/35"
+                        : isCompleted
+                          ? "bg-[#23533E] border-[#2D6A4F] text-[#FAF7F0]"
+                          : "bg-[#1B4332]/60 border-[#2D6A4F]/70 text-[#CFE0D5] hover:bg-[#23533E]"
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span className="text-xs font-bold tabular-nums">{item.number}</span>
-                </button>
+                </motion.button>
               );
             })}
           </div>

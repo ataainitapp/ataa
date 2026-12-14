@@ -1,15 +1,15 @@
 import { useState } from "react";
 import {
-  ArrowLeft,
   BadgeCheck,
-  BookOpen,
-  Download,
+  BedDouble,
+  Briefcase,
   Eye,
   Flag,
   Lamp,
+  LayoutGrid,
   Lock,
   Mail,
-  Microwave,
+  PlusCircle,
   Refrigerator,
   ShieldCheck,
   Sofa,
@@ -31,12 +31,13 @@ import {
   RoadmapInfographic,
 } from "../components/InitiativeInfographics";
 import type { AppRoute } from "../components/Header";
+import type { WebAppTab } from "./WebAppPage";
 
 interface HomePageProps {
-  onNavigate: (route: AppRoute, sectionId?: string) => void;
+  onNavigate: (route: AppRoute, sectionId?: string, webAppTab?: WebAppTab) => void;
 }
 
-const CATEGORY_ICONS = [Sofa, Refrigerator, Microwave, BookOpen, Lamp];
+const CATEGORY_ICONS = [Sofa, BedDouble, Refrigerator, Lamp, Briefcase];
 const TRUST_ICONS = [Eye, BadgeCheck, Flag, Lock, ShieldCheck];
 const EASE_SETTLE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -72,23 +73,25 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
 
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                <button
+                <motion.button
                   type="button"
-                  onClick={() => onNavigate("/", "journey")}
-                  className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#1B4332] text-[#FAF7F0] text-sm sm:text-base font-medium hover:bg-[#23533E] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => onNavigate("/app", undefined, "gallery")}
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#1B4332] text-[#FAF7F0] text-sm sm:text-base font-semibold hover:bg-[#23533E] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                 >
-                  <span>شاهد رحلة التبرع</span>
-                  <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
+                  <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+                  <span>فتح تطبيق الويب</span>
+                </motion.button>
 
-                <button
+                <motion.button
                   type="button"
-                  onClick={() => onNavigate("/download")}
-                  className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-[#CFE0D5] bg-[#E5EFE8]/70 text-[#1B4332] text-sm sm:text-base font-medium hover:bg-[#E5EFE8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => onNavigate("/app", undefined, "donor")}
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#CFE0D5] bg-[#E5EFE8]/85 text-[#1B4332] text-sm sm:text-base font-semibold hover:bg-[#E5EFE8] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>التطبيق التجريبي</span>
-                </button>
+                  <PlusCircle className="w-4 h-4 text-[#B38222]" aria-hidden="true" />
+                  <span>تبرع بقطعة الآن</span>
+                </motion.button>
               </div>
             </div>
 
@@ -383,22 +386,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <strong className="text-[#1B4332]">تنويه:</strong> يمثل هذا العرض تصوراً أولياً ومقترحاً لمبادرة «عطاء» قيد التجربة المحدودة، وموعد الإطلاق على Google Play وApp Store في بداية 2027 موعد مستهدف وقابل للتعديل.
               </p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-                <button
+                <motion.button
                   type="button"
-                  onClick={() => onNavigate("/download")}
-                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#1B4332] text-[#FAF7F0] text-sm font-medium hover:bg-[#23533E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  whileTap={{ scale: 0.97 }}
+                  onClick={() => onNavigate("/app", undefined, "gallery")}
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1B4332] text-[#FAF7F0] text-sm font-semibold hover:bg-[#23533E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>التطبيق التجريبي</span>
-                </button>
-                <button
+                  <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+                  <span>تطبيق الويب</span>
+                </motion.button>
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => onNavigate("/contact")}
-                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#1B4332] text-[#1B4332] text-sm font-medium hover:bg-[#E5EFE8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl border border-[#1B4332] text-[#1B4332] text-sm font-medium hover:bg-[#E5EFE8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>اتصل بنا</span>
-                </button>
+                </motion.button>
               </div>
             </div>
           </RevealBlock>
