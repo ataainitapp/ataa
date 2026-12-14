@@ -27,6 +27,7 @@ import { ResilientImage } from "../components/ResilientImage";
 import {
   EcosystemInfographic,
   JourneyStepperInfographic,
+  ReadinessCheckInfographic,
   RoadmapInfographic,
 } from "../components/InitiativeInfographics";
 import type { AppRoute } from "../components/Header";
@@ -122,7 +123,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 2. Vision, Mission & 4 Goals — Crisp Visual Summary */}
-      <section id="about" className="bg-[#E5EFE8] border-y border-[#CFE0D5] py-14 sm:py-16 lg:py-20">
+      <section
+        id="about"
+        className="scroll-mt-20 bg-[#E5EFE8] border-y border-[#CFE0D5] py-14 sm:py-16 lg:py-20"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <RevealBlock>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
@@ -207,7 +211,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* 4. Interactive 8-Step Donation Journey Infographic */}
-      <section id="journey" className="bg-[#1B4332] text-[#FAF7F0] py-14 sm:py-16 lg:py-20">
+      <section
+        id="journey"
+        className="scroll-mt-20 bg-[#1B4332] text-[#FAF7F0] py-14 sm:py-16 lg:py-20"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           <RevealBlock>
             <div className="space-y-2.5 max-w-2xl">
@@ -308,6 +315,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
               </motion.div>
             </AnimatePresence>
+
+            {/* Quick Interactive Readiness Checklist */}
+            <ReadinessCheckInfographic />
           </div>
         </RevealBlock>
 

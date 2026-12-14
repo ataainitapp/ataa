@@ -1,15 +1,22 @@
 import { useEffect, useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 import { getRouteHref } from "../config/siteConfig";
+import { ScrollProgressBar } from "./ScrollEnhancements";
 
 export type AppRoute = "/" | "/download" | "/contact";
+export type HomeSection = "top" | "about" | "journey";
 
 interface HeaderProps {
   currentRoute: AppRoute;
+  activeHomeSection?: HomeSection;
   onNavigate: (route: AppRoute, sectionId?: string) => void;
 }
 
-export function Header({ currentRoute, onNavigate }: HeaderProps) {
+export function Header({
+  currentRoute,
+  activeHomeSection = "top",
+  onNavigate,
+}: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -27,6 +34,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
     setMobileOpen(false);
     onNavigate(route, sectionId);
   };
+
+  const isHomeTop = currentRoute === "/" && activeHomeSection === "top";
+  const isHomeAbout = currentRoute === "/" && activeHomeSection === "about";
+  const isHomeJourney = currentRoute === "/" && activeHomeSection === "journey";
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF7F0]/95 backdrop-blur-sm border-b border-[#E7DEC9]">
@@ -56,7 +67,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               handleLinkClick("/");
             }}
             className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
-              currentRoute === "/"
+              isHomeTop
                 ? "border-[#C8962E] text-[#1B4332] font-semibold"
                 : "border-transparent hover:text-[#1B4332] hover:border-[#CFE0D5]"
             }`}
@@ -69,7 +80,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLinkClick("/", "about");
             }}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#1B4332] hover:border-[#CFE0D5] transition-colors duration-150"
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+              isHomeAbout
+                ? "border-[#C8962E] text-[#1B4332] font-semibold"
+                : "border-transparent hover:text-[#1B4332] hover:border-[#CFE0D5]"
+            }`}
           >
             عن المبادرة
           </a>
@@ -79,7 +94,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleLinkClick("/", "journey");
             }}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-[#1B4332] hover:border-[#CFE0D5] transition-colors duration-150"
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 ${
+              isHomeJourney
+                ? "border-[#C8962E] text-[#1B4332] font-semibold"
+                : "border-transparent hover:text-[#1B4332] hover:border-[#CFE0D5]"
+            }`}
           >
             رحلة التبرع
           </a>
@@ -135,6 +154,9 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
         </div>
       </div>
 
+      {/* Scroll Reading Progress Bar */}
+      <ScrollProgressBar />
+
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <>
@@ -155,7 +177,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   handleLinkClick("/");
                 }}
                 className={`px-3.5 min-h-[44px] flex items-center rounded-lg transition-colors ${
-                  currentRoute === "/"
+                  isHomeTop
                     ? "bg-[#E5EFE8] text-[#1B4332] font-semibold"
                     : "hover:bg-[#F3EDE0]"
                 }`}
@@ -168,7 +190,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleLinkClick("/", "about");
                 }}
-                className="px-3.5 min-h-[44px] flex items-center rounded-lg hover:bg-[#F3EDE0] transition-colors"
+                className={`px-3.5 min-h-[44px] flex items-center rounded-lg transition-colors ${
+                  isHomeAbout
+                    ? "bg-[#E5EFE8] text-[#1B4332] font-semibold"
+                    : "hover:bg-[#F3EDE0]"
+                }`}
               >
                 عن المبادرة
               </a>
@@ -178,7 +204,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleLinkClick("/", "journey");
                 }}
-                className="px-3.5 min-h-[44px] flex items-center rounded-lg hover:bg-[#F3EDE0] transition-colors"
+                className={`px-3.5 min-h-[44px] flex items-center rounded-lg transition-colors ${
+                  isHomeJourney
+                    ? "bg-[#E5EFE8] text-[#1B4332] font-semibold"
+                    : "hover:bg-[#F3EDE0]"
+                }`}
               >
                 رحلة التبرع
               </a>

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import {
   BookmarkCheck,
   Building2,
   Camera,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -37,14 +38,14 @@ export function EcosystemInfographic() {
   const ActiveIcon = STAKEHOLDER_ICONS[activeIndex];
 
   return (
-    <div className="rounded-2xl bg-[#FAF7F0] border border-[#E7DEC9] p-5 sm:p-8 lg:p-10">
+    <div className="rounded-2xl bg-[#FAF7F0] border border-[#E7DEC9] p-5 sm:p-8 lg:p-10 shadow-xs">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         {/* Visual Hub-and-Spoke Diagram */}
         <div className="lg:col-span-7">
           <div className="relative rounded-xl bg-[#E5EFE8]/55 border border-[#CFE0D5] p-5 sm:p-8">
             {/* Central Hub Indicator */}
             <div className="flex items-center justify-center mb-6 sm:mb-8">
-              <div className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#1B4332] text-[#FAF7F0] shadow-sm">
+              <div className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-[#1B4332] text-[#FAF7F0] shadow-xs">
                 <span
                   className="text-lg sm:text-xl font-bold"
                   style={{ fontFamily: "var(--font-display)" }}
@@ -89,8 +90,8 @@ export function EcosystemInfographic() {
                     onClick={() => setActiveIndex(idx)}
                     className={`group flex flex-col items-center justify-center text-center gap-2.5 p-4 rounded-xl border min-h-[104px] transition-all duration-150 cursor-pointer ${
                       isSelected
-                        ? "bg-[#1B4332] border-[#1B4332] text-[#FAF7F0] shadow-sm"
-                        : "bg-[#FAF7F0] border-[#CFE0D5] text-[#1B4332] hover:bg-[#F3EDE0]"
+                        ? "bg-[#1B4332] border-[#1B4332] text-[#FAF7F0] shadow-xs"
+                        : "bg-[#FAF7F0] border-[#CFE0D5] text-[#1B4332] hover:bg-[#F3EDE0] hover:border-[#B38222]/50"
                     }`}
                   >
                     <div
@@ -181,7 +182,7 @@ const STEP_ICONS = [
 
 /**
  * 2. Interactive 8-Step Donation Journey Infographic
- * Lets visitors step through the 8 stages visually or toggle a compact full-map overview.
+ * Lets visitors step through the 8 stages visually with progress bar, keyboard arrows, or full-map view.
  */
 export function JourneyStepperInfographic() {
   const [activeStep, setActiveStep] = useState(0);
@@ -189,6 +190,18 @@ export function JourneyStepperInfographic() {
 
   const step = DONATION_JOURNEY_STEPS[activeStep];
   const StepIcon = STEP_ICONS[activeStep];
+  const progressFraction = (activeStep + 1) / DONATION_JOURNEY_STEPS.length;
+
+  const handleKeyNav = (e: KeyboardEvent<HTMLDivElement>) => {
+    // In RTL, ArrowLeft advances forward and ArrowRight goes back
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveStep((prev) => Math.min(DONATION_JOURNEY_STEPS.length - 1, prev + 1));
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveStep((prev) => Math.max(0, prev - 1));
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -242,9 +255,26 @@ export function JourneyStepperInfographic() {
           })}
         </div>
       ) : (
-        <div className="rounded-2xl bg-[#112A1F] border border-[#2D6A4F] p-5 sm:p-8 space-y-8">
+        <div
+          className="rounded-2xl bg-[#112A1F] border border-[#2D6A4F] p-5 sm:p-8 space-y-6"
+          onKeyDown={handleKeyNav}
+        >
+          {/* Smooth RTL Progress Track */}
+          <div className="h-1.5 w-full rounded-full bg-[#1B4332] overflow-hidden" aria-hidden="true">
+            <motion.div
+              className="h-full bg-[#C8962E] origin-right"
+              initial={false}
+              animate={{ scaleX: progressFraction }}
+              transition={{ duration: 0.25, ease: EASE_SETTLE }}
+            />
+          </div>
+
           {/* Interactive Numbered Visual Rail (8 Nodes) */}
-          <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-3" role="tablist" aria-label="خطوات رحلة التبرع">
+          <div
+            className="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-3"
+            role="tablist"
+            aria-label="خطوات رحلة التبرع"
+          >
             {DONATION_JOURNEY_STEPS.map((item, idx) => {
               const Icon = STEP_ICONS[idx];
               const isCurrent = idx === activeStep;
@@ -258,7 +288,7 @@ export function JourneyStepperInfographic() {
                   onClick={() => setActiveStep(idx)}
                   className={`flex flex-col items-center justify-center gap-1.5 py-3 px-1.5 rounded-xl border min-h-[72px] transition-all duration-150 cursor-pointer ${
                     isCurrent
-                      ? "bg-[#C8962E] border-[#C8962E] text-[#112A1F] shadow-sm"
+                      ? "bg-[#C8962E] border-[#C8962E] text-[#112A1F] shadow-xs"
                       : isCompleted
                         ? "bg-[#23533E] border-[#2D6A4F] text-[#FAF7F0]"
                         : "bg-[#1B4332]/60 border-[#2D6A4F]/70 text-[#CFE0D5] hover:bg-[#23533E]"
@@ -272,7 +302,7 @@ export function JourneyStepperInfographic() {
           </div>
 
           {/* Active Step Spotlight */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-2 border-t border-[#23533E]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-4 border-t border-[#23533E]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={step.number}
@@ -335,8 +365,97 @@ export function JourneyStepperInfographic() {
   );
 }
 
+const READINESS_CRITERIA = [
+  {
+    id: "working",
+    label: "القطعة سليمة وتعمل بكفاءة أو متينة إن كانت أثاثاً",
+  },
+  {
+    id: "clean",
+    label: "نظيفة ولائقة للاستخدام المباشر لدى الأسرة المستفيدة",
+  },
+  {
+    id: "clear-photo",
+    label: "يمكن تصويرها بوضوح وذكر أبعادها أو حالتها بأمانة",
+  },
+];
+
 /**
- * 3. Phased Expansion Visual Roadmap Infographic
+ * 3. Quick Interactive Readiness Check
+ * Helps visitors instantly verify if their item fits Ataa's quality standard.
+ */
+export function ReadinessCheckInfographic() {
+  const [checkedIds, setCheckedIds] = useState<string[]>(["working", "clean"]);
+
+  const toggleItem = (id: string) => {
+    setCheckedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const allReady = checkedIds.length === READINESS_CRITERIA.length;
+
+  return (
+    <div className="rounded-xl bg-[#E5EFE8]/60 border border-[#CFE0D5] p-5 sm:p-6 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="space-y-0.5">
+          <h3 className="text-base font-bold text-[#1B4332]">
+            تحقق سريع: هل قطعتك جاهزة للتبرع؟
+          </h3>
+          <p className="text-xs sm:text-sm text-[#4A5B51]">
+            اختر المعايير المتوفرة في القطعة التي تود التبرع بها:
+          </p>
+        </div>
+        <span
+          className={`text-xs sm:text-sm font-semibold ${
+            allReady ? "text-[#1B4332]" : "text-[#B38222]"
+          }`}
+        >
+          {allReady
+            ? "ممتاز — القطعة مناسبة للعرض عبر عطاء"
+            : `متحقق ${checkedIds.length} من ${READINESS_CRITERIA.length} معايير`}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        {READINESS_CRITERIA.map((item) => {
+          const isChecked = checkedIds.includes(item.id);
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="checkbox"
+              aria-checked={isChecked}
+              onClick={() => toggleItem(item.id)}
+              className={`flex items-start gap-3 text-right p-3.5 rounded-lg border transition-colors min-h-[56px] cursor-pointer ${
+                isChecked
+                  ? "bg-[#FAF7F0] border-[#1B4332] text-[#17221C]"
+                  : "bg-[#FAF7F0]/60 border-[#CFE0D5] text-[#4A5B51] hover:bg-[#FAF7F0]"
+              }`}
+            >
+              <span
+                className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
+                  isChecked
+                    ? "bg-[#1B4332] border-[#1B4332] text-[#FAF7F0]"
+                    : "bg-white border-[#CFE0D5]"
+                }`}
+                aria-hidden="true"
+              >
+                {isChecked && <Check className="w-3.5 h-3.5" />}
+              </span>
+              <span className="text-xs sm:text-sm font-medium leading-snug">
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 4. Phased Expansion Visual Roadmap Infographic
  */
 export function RoadmapInfographic() {
   return (
@@ -351,7 +470,7 @@ export function RoadmapInfographic() {
         {EXPANSION_ROADMAP.map((item, idx) => (
           <article
             key={item.phase}
-            className="rounded-2xl bg-[#FAF7F0] border border-[#E7DEC9] p-6 sm:p-7 flex flex-col justify-between gap-4"
+            className="rounded-2xl bg-[#FAF7F0] border border-[#E7DEC9] p-6 sm:p-7 flex flex-col justify-between gap-4 hover:border-[#C8962E]/70 transition-colors"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
